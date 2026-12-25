@@ -72,17 +72,77 @@ table{font-size:13px}th,td{padding:8px 6px}th:first-child{width:43%}th:nth-child
 }
 @media(max-width:360px){.toolbar,#report,#metrics{padding-inline:9px}nav{gap:11px}.group{gap:5px}.tools button{font-size:11px}.tools svg{width:12px}th button{gap:1px}th,td{padding-inline:4px}}
 @media print{body,main{background:white;margin:0;box-shadow:none}header,.toolbar,.tools,#up,dialog,footer{display:none!important}#report,#metrics{padding:0}article,li{break-inside:avoid}article{padding:16px 0}article:last-child{break-inside:auto}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}.axis,.col{height:155px}}
-</style></head>
-<body><header><div>
-<div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="2.8" d="M5 19v-8m7 8V4m7 15V8"/></svg>统计分析</div>
-<div class="actions"><button id="shareOpen"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10 7-4M8 14l7 4"/></svg>分享</button><button onclick="window.print()"><svg viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zm12-3h1"/></svg>打印</button></div>
-</div></header>
-<main><div class="intro"><h1>康复期长者生活与照护需求问卷</h1><p>有效答卷 <b>100</b> 份　共 25 题</p></div>
-<div class="toolbar"><nav aria-label="报告类型"><button id="defaultTab" aria-pressed="true">默认报告</button><button id="metricTab" aria-pressed="false">指标汇总</button></nav>
-<div class="group"><button class="directory" id="openIndex"><svg viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5" stroke-width="2.1"/></svg>题目目录</button>
-<select aria-label="批量切换图表" id="batch"><option value="" disabled selected>批量切换</option><option value="0">仅表格</option><option value="1">全部饼状图</option><option value="2">全部圆环图</option><option value="3">全部柱状图</option><option value="4">全部条形图</option></select></div></div>
+
+body{background:radial-gradient(ellipse 90% 35% at 46% 24%,#f7fcff 0%,#d8f2ff8c 59%,transparent 85%),linear-gradient(157deg,transparent 26%,#fff6 26.1%,transparent 26.3%,#fff2 28%,transparent 40%),linear-gradient(160deg,#a5dcfb,#9edafb 17%,#b7e3fa 40%,#a9e0f9) fixed;background-attachment:fixed;color:#000}
+main{width:min(990px,100%);margin:20px auto 50px;border-radius:0;box-shadow:none}
+.intro{padding:17px 20px 49px}.intro h1{margin:0;color:#333;line-height:36px;font-size:24px;font-weight:bold}
+#report,#metrics{padding:0 72px 20px}
+article{padding:0 0 40px;border:0;scroll-margin-top:18px}
+h2{font-size:16px;color:#000;font-weight:400;line-height:25px;margin:0 0 10px}
+h2 span{color:#a8a8a8;font-size:16px;margin-left:8px;white-space:normal}
+table{color:#000;font-size:14px;line-height:20px}th,tfoot{background:#f5f5f5;font-size:13px}th,td{padding:9px 10px;border-color:#e0e0e0}
+th,tfoot td{padding:7.5px 10px}th:first-child{width:50%;text-align:left}th:nth-child(2),td:nth-child(2){width:61px}
+th button{justify-content:start;gap:2px}th button:after{background:#666;width:6px;height:11px}
+tbody tr:nth-child(even){background:white}tbody tr:hover{background:#f9fcff}
+.track,#metrics .track{background:#e0e0e0;height:10px;width:152px;border-radius:0}.track i{background:#0095ff}.piece{gap:10px}
+.tools{gap:0;margin:10px 0 0}
+.tools button{border:2px solid #ebebeb;border-radius:0;line-height:28px;padding:0 5px;gap:1px;font-size:13px;margin-left:-2px}
+.tools button svg{width:14px;height:14px;color:#bfbfbf}
+.tools [aria-pressed=true]{background:white;border-color:#ebebeb;color:#0095ff;font-weight:bold}.tools [aria-pressed=true] svg{color:#0095ff}
+.tools button:hover{border-color:#cde7fc;z-index:1}
+#q18 details:not([open]){float:left;margin-top:14px}#q18 summary{font-size:13px;text-decoration:underline;display:block;color:#333}#q18 summary::-webkit-details-marker{display:none}
+#q18:after{display:block;content:"";clear:both}
+#rail{position:fixed;left:calc(50% + 520px);top:160px;display:grid;gap:10px}
+#rail>*{background:#fff;width:40px;min-height:51px;padding:7px 0 4px;text-align:center;color:#333;font-size:12px;display:block}
+#rail svg{display:block;color:#0095ff;width:19px;height:19px;margin:0 auto 2px;stroke-width:2}
+#rail>*:hover{color:#0095ff}
+#up{right:calc(50% - 560px);bottom:20%;box-shadow:none;border:0;border-radius:50%;color:#777}
+#compact{display:none}#settings{width:min(92%,360px)}
+#settings .row{display:flex;min-height:48px;align-items:center;justify-content:space-between;border-bottom:1px solid #eee;width:100%;color:#333}
+#settings button.row:hover{color:#0095ff}#settings .row:after{content:'›';color:#aaa;font-size:18px}
+#settings label.row:after{display:none}#batch{max-width:135px}
+#metrics th:nth-child(2){width:68px}
+#metrics .track{max-width:60%}
+@media(max-width:1130px){
+ #rail,#up{display:none}main{margin:0 auto}#compact{display:flex;position:sticky;top:0;z-index:4;height:54px;background:#fff;border-bottom:8px solid #f5f5f5;justify-content:center;align-items:center}
+ #compact button{font-size:16px;line-height:42px;border-bottom:2px solid transparent;margin:0 8px}
+ #compact button[aria-pressed=true]{border-color:#0095ff;color:#0095ff}
+ #compact a{position:absolute;right:15px;line-height:42px;color:#111;font-size:14px}
+ #compact #menu{position:absolute;left:13px;margin:0;display:flex;align-items:center;justify-content:center;width:26px;height:42px;color:#333}
+ #menu svg{width:20px;height:20px}
+ article{scroll-margin-top:72px}
+ .intro{padding-bottom:28px}#report,#metrics{padding:0 5% 20px}
+}
+@media(max-width:830px){
+ body{background:#fff}.intro{display:none}#report,#metrics{padding:20px 15px 8px}
+ article{padding:0 0 30px}h2{font-size:15px;line-height:22px;margin-bottom:16px}h2 span{font-size:15px}
+ th,td,th:nth-child(2),td:nth-child(2),tfoot td{padding:7.5px 8px}
+ th:first-child{width:auto}th:nth-child(2),td:nth-child(2),#metrics th:nth-child(2){width:70px}th:nth-child(3),td:nth-child(3){width:80px;text-align:center}
+ th button{gap:2px}th:nth-child(2) button{justify-content:center}
+ .piece{justify-content:center}.track{display:none}
+ .tools button{font-size:13px;flex:initial;padding:0 5px}
+ .tools button[data-type="0"][aria-pressed=true]{display:none}
+ #q18 details:not([open]){float:none}#q18 summary{font-size:12px}
+}
+@media(max-width:360px){
+ #compact button{font-size:14px;margin:0 5px}#compact a{right:8px;font-size:13px}#compact #menu{left:6px}
+ #report,#metrics{padding-inline:12px}th:nth-child(2),td:nth-child(2),#metrics th:nth-child(2){width:58px}th:nth-child(3),td:nth-child(3){width:62px}td,th{padding-inline:5px}
+}
+@media print{#compact,#rail{display:none}main,body{background:white;margin:0;width:100%}#report,#metrics{padding:0}.intro{display:block}.track{display:block}article{break-inside:avoid}#q25{break-inside:auto}}
+ .lines{position:relative}.lines .column{background:none!important}.lines .column:before{content:"";position:absolute;top:0;left:50%;transform:translate(-50%,-50%);background:#0095ff;border:1px solid white;width:8px;height:8px;border-radius:100%;z-index:1}.lines .column span{bottom:calc(100% + 6px)}.lines .poly{position:absolute;top:14px;left:32px;width:calc(100% - 37px);height:204px;color:#0095ff;pointer-events:none;z-index:1}@media(max-width:670px){.lines .poly{left:24px;width:calc(100% - 24px);height:155px}}@media print{.lines .poly{height:154px}}</style></head><body>
+<aside id="rail">
+<a href="form.html" title="填写问卷" aria-label="填写问卷"><svg viewBox="0 0 24 24"><path d="M11 4H4v16h16v-7M9 15l1-4L19 2l3 3-9 9z"/></svg>填写</a>
+<button id="showReport"><svg viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg>报告</button>
+<button id="setup"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" stroke-width="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2" stroke-width="3"/></svg>设置</button>
+</aside>
+<dialog id="settings"><h2>报告设置<button aria-label="关闭" onclick="this.closest('dialog').close()">×</button></h2>
+<button id="openIndex" class="row">题目目录</button><button class="row" id="changeTab">指标汇总</button>
+<label class="row" id="batchLabel">批量切换图表<select aria-label="批量切换图表" id="batch"><option value="" disabled>自定义</option><option value="0" selected>仅表格</option><option value="1">饼状图</option><option value="2">圆环图</option><option value="3">柱状图</option><option value="4">条形图</option><option value="5">折线图</option></select></label>
+<button class="row" id="shareOpen">分享报告</button><button class="row" id="printReport">打印报告</button><a class="row" href="form.html">填写问卷</a></dialog>
+<main><div id="compact"><button id="menu" aria-label="报告设置"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button><button id="defaultTab" aria-pressed="true">统计结果</button><button id="metricTab" aria-pressed="false">指标汇总</button><a href="form.html">填写问卷</a></div>
+<div class="intro"><h1>康复期长者生活与照护需求问卷</h1></div>
 <section id="report" aria-label="逐题统计"></section><section id="metrics" aria-label="指标汇总" hidden></section>
-<footer><button id="toStart" onclick="window.scrollTo(0,0)">返回顶部 ↑</button>康复期长者生活与照护需求问卷 · 数据统计报告</footer></main>
+<footer><button id="toStart" onclick="window.scrollTo(0,0)">返回顶部 ↑</button>有效答卷 100 份　共 25 题</footer></main>
 <button id="up" aria-label="返回顶部" hidden><svg viewBox="0 0 24 24"><path d="M4 4h16M5 14l7-7 7 7m-7-6v13"/></svg></button>
 <dialog id="directory" aria-labelledby="indextitle"><h2 id="indextitle">题目目录<span><button id="back" onclick="this.closest('dialog').close();window.scrollTo(0,0)">返回顶部</button><button aria-label="关闭" onclick="this.closest('dialog').close()">×</button></span></h2><div id="links"></div></dialog>
 <dialog id="share" aria-labelledby="sharetitle"><h2 id="sharetitle">分享报告<button aria-label="关闭" onclick="this.closest('dialog').close()">×</button></h2>
@@ -92,12 +152,13 @@ table{font-size:13px}th,td{padding:8px 6px}th:first-child{width:43%}th:nth-child
 'use strict';
 const data={"qs":[{"n":1,"title":"这份问卷由谁填写？","kind":"单选题","opts":[["本人填写",19],["调研员协助记录",35],["护工协助记录",24],["家属协助记录",22]],"total":100},{"n":2,"title":"您的年龄在哪个范围？","kind":"单选题","opts":[["60岁以下",2],["60～69岁",15],["70～79岁",37],["80～89岁",34],["90岁及以上",12]],"total":100},{"n":3,"title":"平时吃饭、穿衣、上厕所，您需要多少帮助？","kind":"单选题","opts":[["基本自己完成",19],["部分事情需要帮助",42],["大部分事情需要帮助",27],["全部需要帮助",12]],"total":100},{"n":4,"title":"中心每天用餐和休息的时间安排有规律吗？","kind":"单选题","opts":[["很有规律",48],["比较有规律",40],["不太有规律",10],["很不规律",2]],"total":100},{"n":5,"title":"最近7天，有几天工作人员帮您洗漱、擦身或洗澡？","kind":"单选题","opts":[["每天",53],["4～6天",17],["1～3天",15],["需要但没得到帮助",0],["自己能完成",15]],"total":100},{"n":6,"title":"最近7天，夜里您叫人帮忙时，工作人员通常来得快吗？","kind":"单选题","opts":[["很快",22],["比较快",31],["有点慢",12],["很慢",3],["夜里没叫过人",32]],"total":100},{"n":7,"title":"总的来说，您对中心的日常生活照料满意吗？","kind":"单选题","opts":[["非常满意",34],["比较满意",63],["不太满意",3],["很不满意",0]],"total":100},{"n":8,"title":"最近7天，您有几天参加了康复训练？","kind":"单选题","opts":[["没有参加",12],["1～2天",16],["3～4天",21],["5～6天",31],["每天",20]],"total":100},{"n":9,"title":"最近7天，在有训练的日子里，您一天通常共练多久？","kind":"单选题","opts":[["不足15分钟",10],["15～29分钟",29],["30～59分钟",35],["60分钟及以上",14],["这7天没训练",12]],"total":100},{"n":10,"title":"如果身体允许，您愿意参加康复训练吗？","kind":"单选题","opts":[["很愿意",17],["比较愿意",42],["说不准",30],["不太愿意",8],["不愿意",3]],"total":100},{"n":11,"title":"和刚开始康复时相比，您觉得自己恢复得怎么样？","kind":"单选题","opts":[["进步明显",19],["有些进步",39],["没什么变化",23],["比以前差",8],["暂时说不清",11]],"total":100},{"n":12,"title":"最近7天，您有多常因为担心恢复得慢而感到焦虑？","kind":"单选题","opts":[["从不",15],["偶尔",49],["经常",30],["几乎每天",6]],"total":100},{"n":13,"title":"最近7天，家人来看您、打电话或视频，一共有几次？","kind":"单选题","opts":[["没有联系",15],["1次",23],["2～3次",39],["4～6次",14],["7次及以上",9]],"total":100},{"n":14,"title":"最近7天，家人通常什么时候来看您？","kind":"单选题","opts":[["只在周一到周五",11],["只在周末",33],["平日和周末都来过",4],["没有来过",52]],"total":100},{"n":15,"title":"您觉得中心平时安排的文娱活动怎么样？","kind":"单选题","opts":[["很丰富",6],["比较丰富",36],["比较单调",32],["很单调",17],["不了解",9]],"total":100},{"n":16,"title":"最近7天，您有多常感到孤单？","kind":"单选题","opts":[["从不",16],["偶尔",43],["经常",31],["几乎每天",10]],"total":100},{"n":17,"title":"您希望增加陪伴或文娱活动吗？","kind":"单选题","opts":[["只想增加陪伴",30],["只想增加活动",10],["两样都想增加",33],["保持现状就好",14],["还没想好",13]],"total":100},{"n":18,"title":"平时，您喜欢哪些消遣方式？","kind":"多选题","opts":[["与家人通话或视频",41],["和身边的人聊天",43],["听歌或唱戏",32],["下棋或打牌",23],["看书或听人读报",26],["散步或晒太阳",36],["看电视",43],["其他",5]],"total":100},{"n":19,"title":"您对护工平时待人的态度满意吗？","kind":"单选题","opts":[["非常满意",42],["比较满意",56],["不太满意",2],["很不满意",0]],"total":100},{"n":20,"title":"在用餐、洗漱等忙碌时段，您觉得照护人手够吗？","kind":"单选题","opts":[["很充足",7],["基本够用",31],["有时不够",44],["经常不够",14],["说不清",4]],"total":100},{"n":21,"title":"在中心起身、走动或坐轮椅时，您感到安全吗？","kind":"单选题","opts":[["很安全",27],["比较安全",65],["不太安全",1],["很不安全",0],["说不清",7]],"total":100},{"n":22,"title":"中心的扶手、坡道、卫生间等设施用起来方便吗？","kind":"单选题","opts":[["很方便",25],["比较方便",67],["不太方便",4],["很不方便",0],["没用过",4]],"total":100},{"n":23,"title":"总的来说，您对中心的服务满意吗？","kind":"单选题","opts":[["非常满意",22],["比较满意",73],["不太满意",5],["很不满意",0]],"total":100},{"n":24,"title":"如果先改进一件事，您最希望中心做什么？","kind":"单选题","opts":[["增加聊天和陪伴",33],["丰富文娱活动",22],["忙时增派人手",16],["多给康复训练指导",8],["改善防滑、扶手和照明",7],["改善饭菜和起居照料",6],["其他",4],["暂时没有建议",4]],"total":100},{"n":25,"title":"您还有什么想说的？（选填，请勿写姓名或联系方式）","kind":"填空题","opts":[["已填写建议",45]],"total":45}],"metrics":[["基础照料满意",97,"第7题，非常满意或比较满意",7],["规律参加康复训练",51,"第8题，最近7天参训至少5天",8],["自述有康复焦虑",85,"第12题，偶尔、经常或几乎每天感到焦虑",12],["希望增加陪伴或活动",73,"第17题，想增加陪伴、活动或两者都想增加",17],["一周内联系家人至少1次",85,"第13题，最近7天探视、电话或视频合计至少1次",13],["整体服务满意",95,"第23题，非常满意或比较满意",23]],"comments":["下午可以放些老电影。","下午有空时，希望能有人坐下来聊一会儿。","动作讲慢点，我好记住。","午睡醒了那阵子最想有人说说话。","吃饭的时候能多来个人搭把手就好了。","周末人多，平常也盼着有人来。","孩子下班晚，晚饭后再帮我打视频就好。","家人来的时候也教教他们怎么配合。","家人来看我的时候，希望有地方放外套。","家里人来时，想找个安静点的地方坐坐。","希望卫生间门口也有扶手。","希望有人告诉我，这周比上周进步了多少。","希望有坐着也能参加的活动。","希望每周的活动安排提前贴出来。","床边到卫生间这段路，想添盏小夜灯。","志愿者下次什么时候来，提前告诉我一声。","忙的时候告诉我还要等多久。","想借个收音机。","想参加的人多时，可以分成几小组。","想听学生讲讲学校里的新鲜事。","想听点地方戏。","想听老歌，大家跟着唱两句。","想在窗边多摆两张带扶手的椅子。","想在院子里多种点花。","想学会自己接视频电话。","想找个能一起听戏的伴儿。","想知道在房间里哪些动作能自己练。","护工忙起来两头跑，也挺辛苦的。","换班的时候最好有人接着照看。","早上洗漱时人多，盼着能少等一会儿。","早饭想偶尔换换花样。","晚上灯别太晃眼。","晚饭前后需要帮忙的人多，想有人多看一看。","有人来读读报，顺便聊聊就很好。","有时候听不清，跟我说话慢一点。","有时候想和大家一起包饺子。","洗澡时希望能提前约好时间。","活动时间别跟午睡赶在一起。","活动通知的字再大一点。","粥端来时别太烫。","能不能在房间里也听到读报？","能不能帮忙修一下眼镜？","能帮我把手机上的字调大点吗？","走廊拐角处能多放把椅子就好了。","青菜可以切得再短些。"],"sections":{"1":"日常生活照料","8":"康复训练参与","13":"情感陪伴与社交","19":"机构服务与管理"}};
 const $=s=>document.querySelector(s);
-const names=['表格','饼状图','圆环图','柱状图','条形图'];
+const names=['表格','饼状','圆环','柱状','条形','折线'];
 const icons=['<path d="M2 3h20v18H2zM2 9h20M2 15h20M9 9v12M15 9v12"/>','<path fill="currentColor" stroke="none" d="M11 1a11 11 0 1 0 12 12H11zM13 1v10h10A11 11 0 0 0 13 1"/>','<circle cx="12" cy="12" r="8.5" stroke-width="4" stroke-dasharray="23 4" transform="rotate(-80 12 12)"/>','<path stroke-width="4" d="M4 21V11M12 21V3M20 21V8"/>','<path stroke-width="3.6" d="M3 4h14M3 12h18M3 20h10"/>'];
+icons.push('<path d="M2 18l7-8 5 3 8-10" stroke-width="3"/>');
 const colors=['#32a5e6','#40c5ae','#ffb64c','#ee7676','#8292ed','#6dc767','#d580d8','#6889b0'];
 const pct=v=>Number(v.toFixed(2))+'%';
 const ratio=v=>`<div class="piece"><span class="track"><i style="width:${v}%"></i></span>${pct(v)}</div>`;
-const states=data.qs.map(q=>({rows:q.opts.slice(),table:true,chart:q.n===25?0:q.n===18||q.n===24?4:3,sort:-1,dir:0}));
+const states=data.qs.map(q=>({rows:q.opts.slice(),table:true,chart:0,sort:-1,dir:0}));
 function table(q,s){
  const head=['选项','小计'].map((label,k)=>`<th aria-sort="${s.sort!==k?'none':s.dir===1?'ascending':'descending'}"><button data-sort="${k}" aria-label="按${label}排序">${label}</button></th>`).join('');
  return `<table aria-label="第${q.n}题统计"><thead><tr>${head}<th>比例</th></tr></thead><tbody>${s.rows.map(([label,v])=>`<tr><td>${label}</td><td>${v}</td><td>${ratio(100*v/q.total)}</td></tr>`).join('')}</tbody><tfoot><tr><td>本题有效填写人次</td><td>${q.total}</td><td></td></tr></tfoot></table>`;
@@ -105,9 +166,9 @@ function table(q,s){
 function chart(q,s){
  let rows=s.rows, total=rows.reduce((a,b)=>a+b[1],0);
  let largest=Math.max(...rows.map(r=>r[1])),step=largest<=25?5:largest<=50?10:20,top=Math.ceil(largest/step)*step;
- if(s.chart===3){
+ if(s.chart===3||s.chart===5){
  let axis=Array.from({length:top/step+1},(_,k)=>`<span style="bottom:${100*k*step/top}%">${k*step}</span>`).join('');
- return `<div class="columns ${rows.length>6?'dense':''}" style="--n:${rows.length};--step:${100*step/top}%"><div class="axis">${axis}</div>${rows.map(([label,v])=>`<div class="col" title="${label}　${v}人"><div class="column" style="height:${100*v/top}%"><span>${pct(v)}</span></div></div>`).join('')}<div></div>${rows.map(([name])=>`<div class="caption">${q.n===1?name.replace("协助记录","<br class=mobile>协助记录"):name}</div>`).join('')}</div>`
+ return `<div class="columns ${s.chart===5?"lines":""} ${rows.length>6?'dense':''}" style="--n:${rows.length};--step:${100*step/top}%"><div class="axis">${axis}</div>${s.chart===5?`<svg class="poly" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${rows.map(([,v],k)=>((k+0.5)*100/rows.length)+','+(100-100*v/top)).join(' ')}" stroke="#0095ff" vector-effect="non-scaling-stroke" /></svg>`:''}${rows.map(([label,v])=>`<div class="col" title="${label}　${v}人"><div class="column" style="height:${100*v/top}%"><span>${pct(v)}</span></div></div>`).join('')}<div></div>${rows.map(([name])=>`<div class="caption">${q.n===1?name.replace("协助记录","<br class=mobile>协助记录"):name}</div>`).join('')}</div>`
  }
  if(s.chart===4)return rows.map(([label,v])=>`<div class="horizontal"><span>${label}</span><div><i style="width:${v}%"></i></div><span>${pct(v)}</span></div>`).join('');
  let position=0;
@@ -138,20 +199,20 @@ for(const q of data.qs){
   if(s.dir)s.rows.sort((a,b)=>s.dir*(k?a[1]-b[1]:q.opts.indexOf(a)-q.opts.indexOf(b)));
  }else{
   let i=+btn.dataset.type;selector='[data-type="'+i+'"]';
-  if(i===0){if(!s.chart&&s.table)s.chart=3;s.table=!s.table}
+  if(i===0){if(!s.chart&&s.table)return;s.table=!s.table}
   else if(s.chart===i){s.chart=0;s.table=true}
   else s.chart=i;
   $('#batch').value='';
  }
  const old=btn.getBoundingClientRect().top;
  render(q);const next=box.querySelector(selector);next.focus({preventScroll:true});
- if(selector.includes('type'))window.scrollBy(0,next.getBoundingClientRect().top-old);
+ if(selector.includes('type') && next.offsetWidth)window.scrollBy(0,next.getBoundingClientRect().top-old);
  };
 }
-$('#batch').onchange=e=>{for(let q of data.qs.slice(0,24)){let s=states[q.n-1];s.chart=+e.target.value;s.table=true;render(q)}};
+$('#batch').onchange=e=>{settings.close();for(let q of data.qs.slice(0,24)){let s=states[q.n-1];s.chart=+e.target.value;s.table=true;render(q)}};
 $('#metrics').innerHTML=`<article><h2>照护与康复需求统计</h2><table><thead><tr><th>统计指标</th><th>人数</th><th>比例</th></tr></thead><tbody>${data.metrics.map(([name,v,rule,n])=>`<tr><td><a href="#q${n}">${name}</a><small>${rule}</small></td><td>${v}</td><td>${ratio(v)}</td></tr>`).join('')}</tbody></table><p class="note">各项答题人数均为 100 人。第 12 题记录自述感受，不作临床判断。</p></article><article><h2><a href="#q24">第24题</a>　最希望优先改进的事项</h2><table><thead><tr><th>改进项</th><th>排名</th><th>比例</th></tr></thead><tbody>${data.qs[23].opts.map(([l,v],i,all)=>`<tr><td>${l}</td><td>${i===7?'—':all.findIndex(t=>t[1]===v)+1}</td><td>${ratio(v)}</td></tr>`).join('')}</tbody></table><p class="note">同票并列，“暂时没有建议”不参与排名。</p></article>`;
 function switchTab(summary){
- $('#report').hidden=summary;$('#metrics').hidden=!summary;$('#batch').hidden=summary;
+ $('#report').hidden=summary;$('#metrics').hidden=!summary;$('#batchLabel').hidden=summary;$('#changeTab').textContent=summary?'统计结果':'指标汇总';
  $('#metricTab').setAttribute('aria-pressed',String(summary));$('#defaultTab').setAttribute('aria-pressed',String(!summary));
 }
 function route(){
@@ -163,8 +224,12 @@ function jump(hash){if(location.hash!==hash)history.pushState(null,'',hash||loca
 $('#defaultTab').onclick=()=>jump('');$('#metricTab').onclick=()=>jump('#metrics');
 window.addEventListener('popstate',route);
 document.addEventListener('click',e=>{let a=e.target.closest('a[href^="#q"]');if(a){e.preventDefault();$('#directory').close();jump(a.hash)}});
-$('#openIndex').onclick=()=>$('#directory').showModal();
-$('#shareOpen').onclick=()=>{$('#copy').textContent='复制链接';$('#share').showModal()};
+const settings=$('#settings');
+$('#menu').onclick=$('#setup').onclick=()=>settings.showModal();
+$('#changeTab').onclick=()=>{settings.close();jump($('#report').hidden?'':'#metrics')};
+$('#showReport').onclick=$('#printReport').onclick=()=>{settings.close();window.print()};
+$('#openIndex').onclick=()=>{settings.close();$('#directory').showModal()};
+$('#shareOpen').onclick=()=>{settings.close();$('#copy').textContent='复制链接';$('#share').showModal()};
 $('#copy').onclick=async()=>{const input=$('#share input');try{await navigator.clipboard.writeText(input.value);$('#copy').textContent='已复制'}catch{input.select();$('#copy').textContent=document.execCommand('copy')?'已复制':'请长按复制网址'}};
 for(let d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d&&!(e.clientX>=d.getBoundingClientRect().left&&e.clientX<=d.getBoundingClientRect().right&&e.clientY>=d.getBoundingClientRect().top&&e.clientY<=d.getBoundingClientRect().bottom))d.close()});
 $('#up').onclick=()=>window.scrollTo(0,0);
